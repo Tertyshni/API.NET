@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignalR Chat</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 16px; }
+        button { margin: 4px; padding: 8px 14px; cursor: pointer; }
+        #messageList { padding-left: 0; list-style: none; }
+        #messageList li { margin: 8px 0; padding: 10px; border-radius: 6px; background: #f1f1f1; }
+        #messageList li.global { background: #eee0ff; color: #7027b5; }
+        #messageList li.room1 { background: #d9f4ed; color: #087b61; }
+        #messageList li.room2 { background: #ffebd6; color: #a65300; }
+        #messageList li.system { background: #eeeeee; color: #555; }
+        .status { margin: 12px 0; color: #555; }
+    </style>
+</head>
+<body>
+    <h2>SignalR Chat</h2>
+    <div class="status" id="status">Connecting...</div>
+
+    <h3>Choose a room</h3>
+    <button id="connectToRoom1">Join Room1</button>
+    <button id="connectToRoom2">Join Room2</button>
+
+    <h3>Messages</h3>
+    <ul id="messageList"></ul>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/10.0.0/signalr.min.js"></script>
+    <script src="./client.js"></script>
+</body>
+</html>
