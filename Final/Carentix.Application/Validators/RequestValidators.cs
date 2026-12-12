@@ -1,0 +1,6 @@
+using Carentix.Application.DTOs;using FluentValidation;
+namespace Carentix.Application.Validators;
+public class RegisterRequestValidator:AbstractValidator<RegisterRequest>{public RegisterRequestValidator(){RuleFor(x=>x.FullName).NotEmpty().MaximumLength(120);RuleFor(x=>x.Email).NotEmpty().EmailAddress().MaximumLength(256);RuleFor(x=>x.Password).MinimumLength(8).NotEmpty();}}
+public class LoginRequestValidator:AbstractValidator<LoginRequest>{public LoginRequestValidator(){RuleFor(x=>x.Email).NotEmpty().EmailAddress();RuleFor(x=>x.Password).NotEmpty();}}
+public class CreateCarRequestValidator:AbstractValidator<CreateCarRequest>{public CreateCarRequestValidator(){RuleFor(x=>x.Brand).NotEmpty().MaximumLength(60);RuleFor(x=>x.Model).NotEmpty().MaximumLength(60);RuleFor(x=>x.Year).InclusiveBetween(1950,2100);RuleFor(x=>x.RegistrationNumber).NotEmpty();RuleFor(x=>x.Seats).InclusiveBetween(1,9);RuleFor(x=>x.PricePerDay).GreaterThan(0);RuleFor(x=>x.CategoryId).GreaterThan(0);}}
+public class CreateBookingRequestValidator:AbstractValidator<CreateBookingRequest>{public CreateBookingRequestValidator(){RuleFor(x=>x.CarId).GreaterThan(0);RuleFor(x=>x.EndDate).GreaterThan(x=>x.StartDate);RuleFor(x=>x.PickupBranchId).GreaterThan(0);RuleFor(x=>x.ReturnBranchId).GreaterThan(0);}}
